@@ -9,6 +9,8 @@ import { Toaster } from "react-hot-toast";
 import VerifyOtp from "./pages/VerifyOtp";
 import CreateAsset from "./pages/createAsset";
 import MyAssets from "./pages/MyAsset";
+import Inbox from "./pages/inbox";
+import ChatPage from "./pages/ChatPage";
 function App() {
   return (
     <BrowserRouter>
@@ -53,6 +55,26 @@ function App() {
               <Layout>
                 <MyAssets />
               </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/inbox"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <Inbox />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/chat/:id"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <ChatPage />
+                </Layout>
               </ProtectedRoute>
             }
           />

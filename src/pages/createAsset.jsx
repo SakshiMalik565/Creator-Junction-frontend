@@ -14,10 +14,7 @@ const CreateAsset = () => {
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  /* =========================
-     HANDLE FILE SELECT
-  ========================= */
-
+ 
   const handleFileChange = (selectedFile) => {
     if (!selectedFile) return;
 
@@ -33,19 +30,12 @@ const CreateAsset = () => {
     setPreview(URL.createObjectURL(selectedFile));
   };
 
-  /* =========================
-     HANDLE DROP
-  ========================= */
-
   const handleDrop = (e) => {
     e.preventDefault();
     const droppedFile = e.dataTransfer.files[0];
     handleFileChange(droppedFile);
   };
 
-  /* =========================
-     HANDLE SUBMIT
-  ========================= */
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -66,7 +56,6 @@ const CreateAsset = () => {
     formData.append("visibility", visibility);
     formData.append("file", file);
 
-    // Simulated progress
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 90) return prev;
@@ -104,7 +93,7 @@ const CreateAsset = () => {
   return (
     <>
 
-      {/* 🔥 LOADING OVERLAY */}
+      {/* LOADING OVERLAY */}
       {loading && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
           
