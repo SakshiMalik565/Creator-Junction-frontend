@@ -3,6 +3,8 @@ import { loginUser } from "../api/authApi";
 import { useAuth } from "../context/authContext";
 import { useNavigate, Link } from "react-router-dom";
 import { successToast, errorToast } from "../utils/toast";
+import { setUser as setAuthUser } from "../store/slices/authSlice";
+import { useDispatch } from "react-redux";
 import Button from "../components/button";
 const Login = () => {
 
@@ -13,7 +15,8 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
 
 
-  const { setUser } = useAuth();
+  const { setUser: setContextUser } = useAuth();
+  const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -24,15 +27,16 @@ const Login = () => {
   };
 
   const handleSubmit = async (e) => {
-    setLoading(true);
     e.preventDefault();
+    setLoading(true);
     try {
       const data = await loginUser(formData);
-      setUser(data);
+      setContextUser(data);
+      dispatch(setAuthUser(data));
       successToast("Login successful!");
       navigate("/dashboard");
     } catch (error) {
-      errorToast("Internal Server Error", error.response?.data?.message);
+      errorToast(error.response?.data?.message || "Login failed");
     }
     finally{
       setLoading(false);

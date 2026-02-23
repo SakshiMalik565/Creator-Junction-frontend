@@ -36,6 +36,9 @@ const Navbar = () => {
 >
   My Assets
 </Link>
+              <Link to="/inbox" className="nav-link">
+                Inbox
+              </Link>
 
               {/* Username */}
               <span className="text-sm text-slate-500">
